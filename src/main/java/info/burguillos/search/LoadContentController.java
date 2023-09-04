@@ -167,8 +167,8 @@ class LoadContentController {
             searchObject.setAuthor(author);
         }
         String content = d.get("content");
-        if (content.length() > 500) {
-            content = content.substring(0, 500);
+        if (content.length() > 120) {
+            content = content.substring(0, 120);
         }
         searchObject.setContent(content);
         searchObject.setUrl(d.get("url"));
