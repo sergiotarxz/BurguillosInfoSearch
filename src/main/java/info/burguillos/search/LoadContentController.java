@@ -65,6 +65,7 @@ class SearchObject {
     private String urlNormalized;
     private String urlImage;
     private String urlImageNormalized;
+    private String vendor;
     public String getTitle() {
         return title;
     }
@@ -124,6 +125,12 @@ class SearchObject {
     }
     public void setUrlImageNormalized(String urlImageNormalized) {
         this.urlImageNormalized = urlImageNormalized;
+    }
+    public String getVendor() {
+        return vendor;
+    }
+    public void setVendor(String vendor) {
+        this.vendor = vendor;
     }
 }
 
@@ -211,6 +218,10 @@ class LoadContentController {
         if (urlImage != null) {
             searchObject.setUrlImage(urlImage);
         }
+        String vendor = d.get("vendor");
+        if (vendor != null) {
+            searchObject.setVendor(vendor);
+        }
         return searchObject;
     }
 
@@ -259,6 +270,9 @@ class LoadContentController {
         doc.add(new TextField("url", searchObject.getUrl(), Field.Store.YES));
         if (searchObject.getUrlImage() != null) {
             doc.add(new TextField("urlImage", searchObject.getUrlImage(), Field.Store.YES));
+        }
+        if (searchObject.getVendor() != null) {
+            doc.add(new TextField("vendor", searchObject.getVendor(), Field.Store.YES));
         }
         w.addDocument(doc);
     }
