@@ -176,7 +176,7 @@ class LoadContentController {
         }
         try {
             Directory index = new NIOFSDirectory(pathIndex, NativeFSLockFactory.INSTANCE);
-            Query q = new MultiFieldQueryParser(new String[] {"titleNormalized", "contentNormalized"}, analyzer).parse(searchQuery);
+            Query q = new MultiFieldQueryParser(new String[] {"titleNormalized", "contentNormalized", "vendor"}, analyzer).parse(searchQuery);
             IndexReader reader = DirectoryReader.open(index);
             IndexSearcher searcher = new IndexSearcher(reader);
             TopDocs docs = searcher.search(q, 10);
