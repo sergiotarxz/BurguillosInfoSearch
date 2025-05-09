@@ -56,6 +56,7 @@ class ResponseBool {
 
 class SearchObject {
     private String title;
+    private String lang;
     private String titleNormalized;
     private String author;
     private String authorNormalized;
@@ -66,11 +67,17 @@ class SearchObject {
     private String urlImage;
     private String urlImageNormalized;
     private String vendor;
+    public String getLang() {
+        return lang;
+    }
     public String getTitle() {
         return title;
     }
     public String getTitleNormalized() {
         return titleNormalized;
+    }
+    public void setLang(String lang) {
+        this.lang = lang;
     }
     public void setTitle(String title) {
         this.title = title;
@@ -204,6 +211,7 @@ class LoadContentController {
     public static SearchObject readDocument(Document d) {
         SearchObject searchObject = new SearchObject();
         searchObject.setTitle(d.get("title"));
+        searchObject.setLang(d.get("lang"));
         String author = d.get("author");
         if (author != null) {
             searchObject.setAuthor(author);
@@ -261,6 +269,7 @@ class LoadContentController {
     public static void addDoc(IndexWriter w, SearchObject searchObject) throws IOException {
         Document doc = new Document();
         doc.add(new TextField("title", searchObject.getTitle(), Field.Store.YES));
+        doc.add(new TextField("lang", searchObject.getLang(), Field.Store.YES));
         doc.add(new TextField("titleNormalized", searchObject.getTitleNormalized(), Field.Store.YES));
         if (searchObject.getAuthor() != null) {
             doc.add(new TextField("author", searchObject.getAuthor(), Field.Store.YES));
