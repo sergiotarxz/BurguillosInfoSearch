@@ -271,7 +271,9 @@ class LoadContentController {
     public static void addDoc(IndexWriter w, SearchObject searchObject) throws IOException {
         Document doc = new Document();
         doc.add(new TextField("title", searchObject.getTitle(), Field.Store.YES));
-        doc.add(new TextField("lang", searchObject.getLang(), Field.Store.YES));
+        if (searchObject.getLang() != null) {
+            doc.add(new TextField("lang", searchObject.getLang(), Field.Store.YES));
+        }
         doc.add(new TextField("titleNormalized", searchObject.getTitleNormalized(), Field.Store.YES));
         if (searchObject.getAuthor() != null) {
             doc.add(new TextField("author", searchObject.getAuthor(), Field.Store.YES));
